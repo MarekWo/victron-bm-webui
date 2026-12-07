@@ -100,7 +100,7 @@ Contains Docker settings, device credentials, and SMTP/Pushover credentials. The
 | `TZ`                         | `Europe/Warsaw`      | Container timezone                   |
 | `APP_PORT`                   | `80`                 | Listening port (also used inside container) |
 | `DEVICE_MOCK`                | `true`               | Use mock data (`false` for real BLE) |
-| `BLE_MAC_ADDRESS`            |                      | Victron device MAC address           |
+| `BLE_MAC_ADDRESS`            |                      | Victron device MAC address (with or without colons) |
 | `BLE_ADV_KEY`                |                      | BLE advertisement encryption key     |
 | `COMPOSE_FILE`               |                      | Set to `docker-compose.yml:docker-compose.ble.yml` for BLE |
 | `SMTP_ENABLED`               | `false`              | Enable email notifications           |

@@ -29,6 +29,14 @@ SCANNER_RETRY_DELAY_SECONDS = 10
 SCANNER_STOP_TIMEOUT_SECONDS = 10
 
 
+def normalize_mac(address: str) -> str:
+    """Return a MAC address in a comparable form (no separators, upper case).
+
+    Accepts D8:AB:02:0C:FE:A4, d8-ab-02-0c-fe-a4 and d8ab020cfea4 alike.
+    """
+    return address.replace(":", "").replace("-", "").strip().upper()
+
+
 class SharedState:
     """Thread-safe container for the latest BLE reading."""
 
@@ -265,11 +273,12 @@ class BLEReaderThread(threading.Thread):
         from victron_ble.devices import detect_device_type
 
         last_reading_time = time.time()
+        target_mac = normalize_mac(mac_address)
 
         def callback(device: Any, advertisement_data: Any) -> None:
             nonlocal last_reading_time
 
-            if device.address.upper() != mac_address.upper():
+            if normalize_mac(device.address) != target_mac:
                 return
 
             now = time.time()
